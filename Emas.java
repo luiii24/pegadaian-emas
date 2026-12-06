@@ -1,56 +1,56 @@
 package com.mycompany.mavenproject2;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
- * Merepresentasikan entitas barang jaminan berupa perhiasan atau logam mulia Emas.
- * 
+ * Jaminan berupa perhiasan atau logam mulia emas.
+ * Taksiran = berat * 1.000.000 * (karat / 24), plafon 85% dari taksiran.
+ *
  * @author lui
  */
-public class Emas {
-    private String kodeBarang;
-    private double berat;
-    private int karat;
+public class Emas implements Jaminan {
+    private final String kodeBarang;
+    private final double berat;
+    private final int karat;
 
     /**
-     * Konstruktor untuk membuat data jaminan Emas.
-     * 
-     * @param kodeBarang Kode unik identifikasi barang (misal: LM01).
-     * @param berat Berat emas dalam satuan gram.
-     * @param karat Tingkat kemurnian emas dalam satuan karat (maksimal 24).
+     * @param kodeBarang Kode unik barang (misal: LM01).
+     * @param berat Berat emas dalam gram (harus lebih dari 0).
+     * @param karat Kadar karat emas (1 sampai 24).
+     * @throws IllegalArgumentException Jika berat atau karat tidak valid.
      */
     public Emas(String kodeBarang, double berat, int karat) {
+        if (kodeBarang == null || kodeBarang.isBlank()) throw new IllegalArgumentException("Kode barang wajib diisi.");
+        if (berat <= 0) throw new IllegalArgumentException("Berat emas harus lebih dari 0 gram.");
+        if (karat < 1 || karat > 24) throw new IllegalArgumentException("Karat harus di antara 1 sampai 24.");
         this.kodeBarang = kodeBarang;
         this.berat = berat;
         this.karat = karat;
     }
 
-    /**
-     * Mengambil kode barang emas.
-     * 
-     * @return String kode barang.
-     */
-    public String getKodeBarang() { return kodeBarang; }
-    
-    /**
-     * Mengambil informasi berat emas.
-     * 
-     * @return Berat emas dalam gram.
-     */
+    @Override public String getKodeBarang() { return kodeBarang; }
+    @Override public String getJenis() { return "Emas"; }
+    @Override public String getDeskripsi() { return "Emas " + karat + " Karat, " + berat + " gr"; }
+    @Override public double getRasioPinjaman() { return 0.85; }
+
+    /** @return Berat emas dalam gram. */
     public double getBerat() { return berat; }
-    
-    /**
-     * Mengambil informasi kadar karat emas.
-     * 
-     * @return Kadar karat emas.
-     */
+
+    /** @return Kadar karat emas. */
     public int getKarat() { return karat; }
 
-    /**
-     * Menghitung nilai taksiran rupiah dari emas yang dijaminkan.
-     * Perhitungan didasarkan pada rumus: berat * 1.000.000 * (karat / 24).
-     * 
-     * @return Total nilai taksiran emas dalam Rupiah.
-     */
+    @Override
     public double getTaksiran() {
         return berat * 1000000 * ((double) karat / 24);
+    }
+
+    @Override
+    public Map<String, String> getRincian() {
+        Map<String, String> m = new LinkedHashMap<>();
+        m.put("Kode:", kodeBarang);
+        m.put("Karat:", karat + " Karat");
+        m.put("Berat:", berat + " gr");
+        return m;
     }
 }

@@ -4,13 +4,13 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 /**
- * Merepresentasikan detail kontrak transaksi pembiayaan gadai emas.
+ * Merepresentasikan detail kontrak transaksi pembiayaan gadai.
  * Menyimpan data rincian bunga, sisa tagihan, jadwal jatuh tempo, dan status pelunasan.
  */
 public class TransaksiGadai {
     private String idTransaksi;
     private Nasabah nasabah;
-    private Emas emas;
+    private Jaminan jaminan;
     private double hargaAwal;
     private double nominalPinjaman;
     private int lamaAngsuran;
@@ -28,15 +28,15 @@ public class TransaksiGadai {
      * Konstruktor untuk membuat kontrak transaksi gadai baru beserta kalkulasi bunga dan cicilan otomatis.
      * 
      * @param nasabah Objek nasabah peminjam.
-     * @param emas Objek jaminan emas.
-     * @param hargaAwal Nilai taksiran murni emas sebelum dikenakan LTV (Loan to Value).
-     * @param nominalPinjaman Jumlah dana riil (plafon) yang cair ke nasabah (85% dari taksiran).
+     * @param jaminan Objek barang jaminan (Emas, Elektronik, atau BPKB).
+     * @param hargaAwal Nilai taksiran murni barang sebelum dikenakan LTV (Loan to Value).
+     * @param nominalPinjaman Jumlah dana riil (plafon) yang cair ke nasabah (taksiran x rasio pinjaman jenis jaminan).
      * @param lamaAngsuran Jangka waktu angsuran dalam bulan (3, 6, atau 12).
      */
-    public TransaksiGadai(Nasabah nasabah, Emas emas, double hargaAwal, double nominalPinjaman, int lamaAngsuran) {
+    public TransaksiGadai(Nasabah nasabah, Jaminan jaminan, double hargaAwal, double nominalPinjaman, int lamaAngsuran) {
         this.idTransaksi = "TRX-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
         this.nasabah = nasabah;
-        this.emas = emas;
+        this.jaminan = jaminan;
         this.hargaAwal = hargaAwal;
         this.nominalPinjaman = nominalPinjaman;
         this.lamaAngsuran = lamaAngsuran;
@@ -67,10 +67,10 @@ public class TransaksiGadai {
     /** @return Data entitas nasabah peminjam. */
     public Nasabah getNasabah() { return nasabah; }
     
-    /** @return Data jaminan emas. */
-    public Emas getEmas() { return emas; }
+    /** @return Data barang jaminan. */
+    public Jaminan getJaminan() { return jaminan; }
     
-    /** @return Nilai taksiran asli emas. */
+    /** @return Nilai taksiran asli barang. */
     public double getHargaAwal() { return hargaAwal; }
     
     /** @return Plafon pinjaman yang dicairkan. */
